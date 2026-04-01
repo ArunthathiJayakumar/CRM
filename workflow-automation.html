@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Automation - DHANAVRUKSHA CRM PORTAL</title>
+    <link rel="icon" href="./WhatsApp Image 2026-02-25 at 14.27.06.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="workflow-automation.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Portal <span>CRM</span></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="online-leads.html" class="nav-link">Add Lead</a></li>
+                <li><a href="leads-display.html" class="nav-link">View Leads</a></li>
+                <li><a href="attendance.html" class="nav-link">Attendance</a></li>
+                <li><a href="client-info.html" class="nav-link">Clients</a></li>
+                <li><a href="sales-pipeline.html" class="nav-link">Pipeline</a></li>
+                <li><a href="tasks.html" class="nav-link">Tasks</a></li>
+                <li><a href="user-management.html" class="nav-link">Users</a></li>
+                <li><a href="workflow-automation.html" class="nav-link active">Automation</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Workflow Automation Section -->
+    <section class="automation-section">
+        <div class="container">
+            <div class="automation-header">
+                <div class="header-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1 class="neon-text">Workflow Automation</h1>
+                <p>Automate repetitive tasks, set up smart reminders, and streamline your business processes</p>
+            </div>
+
+            <!-- Automation Statistics -->
+            <div class="automation-stats">
+                <div class="stat-card">
+                    <i class="fas fa-bolt"></i>
+                    <div class="stat-content">
+                        <span class="stat-value" id="activeRules">0</span>
+                        <span class="stat-label">Active Rules</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tasks"></i>
+                    <div class="stat-content">
+                        <span class="stat-value" id="autoAssigned">0</span>
+                        <span class="stat-label">Auto-Assigned Today</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bell"></i>
+                    <div class="stat-content">
+                        <span class="stat-value" id="remindersSent">0</span>
+                        <span class="stat-label">Reminders Sent</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <div class="stat-content">
+                        <span class="stat-value" id="statusUpdates">0</span>
+                        <span class="stat-label">Status Updates</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-Assign Leads -->
+            <div class="automation-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-user-tag"></i> Auto-Assign Leads</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoAssignToggle" onchange="toggleAutomation('autoAssign')">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="card-body">
+                    <p>Automatically assign new leads to sales executives based on rotation or workload</p>
+                    
+                    <div class="automation-settings">
+                        <div class="setting-group">
+                            <label><i class="fas fa-cog"></i> Assignment Method:</label>
+                            <select id="assignmentMethod">
+                                <option value="round-robin">Round Robin (Equal Distribution)</option>
+                                <option value="workload">Based on Workload (Least Busy First)</option>
+                                <option value="manual">Manual Selection</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label><i class="fas fa-users"></i> Assign To:</label>
+                            <div id="salesExecutivesList">
+                                <!-- Will be populated from user management -->
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label><i class="fas fa-clock"></i> Auto-Assign Delay:</label>
+                            <select id="assignDelay">
+                                <option value="0">Immediately</option>
+                                <option value="5">After 5 minutes</option>
+                                <option value="15">After 15 minutes</option>
+                                <option value="30">After 30 minutes</option>
+                                <option value="60">After 1 hour</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="recent-auto-assigns">
+                        <h4>Recent Auto-Assignments</h4>
+                        <div id="recentAutoAssigns">
+                            <!-- Recent assignments will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reminder Notifications -->
+            <div class="automation-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-bell"></i> Reminder Notifications</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="remindersToggle" onchange="toggleAutomation('reminders')" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="card-body">
+                    <p>Send automated reminders for tasks, follow-ups, and important deadlines</p>
+                    
+                    <div class="automation-settings">
+                        <div class="setting-group">
+                            <label><i class="fas fa-envelope"></i> Notification Channels:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span><i class="fas fa-desktop"></i> Browser Notifications</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span><i class="fas fa-envelope"></i> Email Reminders</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span><i class="fas fa-sms"></i> SMS Reminders</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label><i class="fas fa-clock"></i> Reminder Timing:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>30 minutes before</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>1 hour before</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>1 day before</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label><i class="fas fa-filter"></i> Remind For:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>Tasks & Follow-ups</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>Meeting Deadlines</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>Lead Follow-ups</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-notifications">
+                        <h4>Scheduled Notifications</h4>
+                        <div id="upcomingNotifications">
+                            <!-- Upcoming notifications will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Update Automation -->
+            <div class="automation-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-sync-alt"></i> Automatic Status Updates</h3>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="statusUpdateToggle" onchange="toggleAutomation('statusUpdates')">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="card-body">
+                    <p>Automatically update lead and task statuses based on triggers and timeframes</p>
+                    
+                    <div class="automation-settings">
+                        <div class="setting-group">
+                            <label><i class="fas fa-exchange-alt"></i> Lead Status Rules:</label>
+                            <div class="rule-card">
+                                <div class="rule-condition">
+                                    <strong>IF</strong> lead not contacted for 
+                                    <select class="rule-select">
+                                        <option value="3">3 days</option>
+                                        <option value="7">7 days</option>
+                                        <option value="14">14 days</option>
+                                    </select>
+                                </div>
+                                <div class="rule-action">
+                                    <strong>THEN</strong> change status to 
+                                    <select class="rule-select">
+                                        <option value="cold">Cold</option>
+                                        <option value="nurturing">Nurturing</option>
+                                        <option value="archived">Archived</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label><i class="fas fa-check-circle"></i> Task Completion Rules:</label>
+                            <div class="rule-card">
+                                <div class="rule-condition">
+                                    <strong>IF</strong> task completed
+                                </div>
+                                <div class="rule-action">
+                                    <strong>THEN</strong> 
+                                    <select class="rule-select">
+                                        <option value="notify">Notify Manager</option>
+                                        <option value="update">Update Related Deal</option>
+                                        <option value="both">Both</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label><i class="fas fa-flag"></i> Overdue Handling:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>Mark overdue tasks as high priority</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span>Send escalation notification</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span>Auto-reassign to manager</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-status-updates">
+                        <h4>Recent Automatic Status Changes</h4>
+                        <div id="recentStatusUpdates">
+                            <!-- Recent status updates will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation Log -->
+            <div class="automation-log">
+                <h3><i class="fas fa-history"></i> Automation Activity Log</h3>
+                <div class="log-filters">
+                    <select id="logFilter" onchange="filterLog()">
+                        <option value="all">All Activities</option>
+                        <option value="auto-assign">Auto-Assignments</option>
+                        <option value="reminder">Reminders</option>
+                        <option value="status-update">Status Updates</option>
+                    </select>
+                    <button class="btn-secondary" onclick="clearLog()">
+                        <i class="fas fa-trash"></i> Clear Log
+                    </button>
+                </div>
+                <div class="log-container" id="automationLog">
+                    <!-- Log entries will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="workflow-automation.js"></script>
+</body>
+</html>
